@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartCart AI — Recommendation System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="noise"></div>
+
+<header class="header">
+  <div class="logo">
+    <span class="logo-icon">🛒</span>
+    <span class="logo-text">SmartCart<span class="logo-ai">AI</span></span>
+  </div>
+  <div class="header-sub">Association Mining · ML · Reinforcement Learning</div>
+</header>
+
+<main class="main">
+
+  <!-- LEFT PANEL: Product Selection -->
+  <section class="panel panel-products">
+    <div class="panel-header">
+      <h2>Product Catalog</h2>
+      <span class="panel-tag">SELECT ITEMS</span>
+    </div>
+
+    <div class="search-bar">
+      <span>🔍</span>
+      <input type="text" id="searchInput" placeholder="Search products..." oninput="filterProducts()">
+    </div>
+
+    <div class="category-filters" id="categoryFilters"></div>
+    <div class="products-grid" id="productsGrid"></div>
+  </section>
+
+  <!-- CENTER PANEL: Cart + Actions -->
+  <section class="panel panel-cart">
+    <div class="panel-header">
+      <h2>Your Cart</h2>
+      <span class="cart-count" id="cartCount">0 items</span>
+    </div>
+
+    <div class="cart-list" id="cartList">
+      <div class="cart-empty">
+        <span>🛒</span>
+        <p>Add items from the catalog</p>
+      </div>
+    </div>
+
+    <div class="cart-total">
+      <span>Cart Total</span>
+      <span id="cartTotal">₹0</span>
+    </div>
+
+    <!-- User Context -->
+    <div class="user-context">
+      <div class="context-title">Customer Profile</div>
+      <div class="context-inputs">
+        <label>
+          Age
+          <input type="number" id="userAge" value="30" min="18" max="80">
+        </label>
+        <label>
+          Income (₹/yr)
+          <input type="number" id="userIncome" value="50000" min="10000" max="200000" step="5000">
+        </label>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <button class="btn btn-recommend" onclick="getRecommendations()">
+        <span>💡</span> Get Recommendations
+      </button>
+      <button class="btn btn-predict" onclick="getPredictions()">
+        <span>🧠</span> Predict Outcome
+      </button>
+      <button class="btn btn-action" onclick="getBestAction()">
+        <span>⚡</span> Best Action (RL)
+      </button>
+      <button class="btn btn-clear" onclick="clearCart()">
+        <span>🗑️</span> Clear Cart
+      </button>
+    </div>
+  </section>
+
+  <!-- RIGHT PANEL: Results -->
+  <section class="panel panel-results">
+    <div class="panel-header">
+      <h2>AI Insights</h2>
+      <span class="panel-tag">RESULTS</span>
+    </div>
+
+    <!-- Loader -->
+    <div class="loader" id="loader" style="display:none;">
+      <div class="loader-spinner"></div>
+      <span>Analyzing...</span>
+    </div>
+
+    <!-- Recommendations -->
+    <div class="result-card" id="recCard" style="display:none;">
+      <div class="result-card-title">
+        <span>💡</span> Apriori Recommendations
+        <span class="badge badge-blue">Association Mining</span>
+      </div>
+      <div id="recList" class="rec-list"></div>
+    </div>
+
+    <!-- Predictions -->
+    <div class="result-card" id="predCard" style="display:none;">
+      <div class="result-card-title">
+        <span>🧠</span> ML Predictions
+        <span class="badge badge-green">Machine Learning</span>
+      </div>
+      <div class="metrics-grid" id="metricsGrid"></div>
+      <div class="model-results" id="modelResults"></div>
+    </div>
+
+    <!-- RL Action -->
+    <div class="result-card" id="actionCard" style="display:none;">
+      <div class="result-card-title">
+        <span>⚡</span> Reinforcement Learning Action
+        <span class="badge badge-orange">Q-Learning</span>
+      </div>
+      <div id="actionResult"></div>
+      <div id="qValues" class="q-values"></div>
+    </div>
+
+    <!-- Empty state -->
+    <div class="results-empty" id="resultsEmpty">
+      <div class="empty-icon">🤖</div>
+      <p>Add products to your cart and click any analysis button to see AI-powered insights</p>
+    </div>
+
+  </section>
+</main>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
